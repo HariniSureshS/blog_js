@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Love, Avocado & Sunsets
 
-## Getting Started
+A personal blog built with Next.js, Tailwind CSS, and Framer Motion.
 
-First, run the development server:
+## Adding a New Post
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+1. Pick a template from `content/_templates/` that matches your post type
+2. Copy it into the right section folder and rename it:
+   ```
+   content/
+     travel/       → Off the Map
+     lifestyle/    → Soil & Studio
+     cooking/      → Tried & Tasted
+     thoughts/     → Sweat & Soul
+   ```
+3. Fill in the frontmatter (title, date, images, etc.) and write your content
+4. Run `npm run dev` — the site picks it up automatically
+
+The filename becomes the URL. `bali-rice-terraces.md` → `yoursite.com/post/bali-rice-terraces`
+
+### Templates
+
+| Template | Use for | Key fields |
+|----------|---------|------------|
+| `travel` | Trip stories | route, bestBits, theStay, packThis, theWallet, gallery |
+| `studio` | Creative projects | story, process photos, supplies, gallery |
+| `recipe` | Cooking & skincare | story, ingredients, steps, tips, gallery |
+| `journal` | Reflections & thoughts | body, signOff |
+| `fitness` | Workouts & wellness | type, duration, difficulty, body, verdict |
+| `bookshelf` | Book reviews | author, rating, body, favoriteQuote, readThisIf |
+
+### Adding Photos
+
+**Option A — External URLs** (current setup): Use Unsplash or any image URL directly in the markdown.
+
+**Option B — Local photos**: Drop images in `public/images/your-post-slug/` and reference them as `/images/your-post-slug/photo.jpg`.
+
+### Inline Photos
+
+Add photos anywhere inside your text using:
+```
+[img:https://your-photo-url.jpg]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For side-by-side photos:
+```
+[img:https://photo1.jpg|https://photo2.jpg]
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Development
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev       # starts dev server (auto-generates posts)
+npm run build     # production build
+npm run content   # manually regenerate posts from markdown
+```
 
-## Learn More
+## How It Works
 
-To learn more about Next.js, take a look at the following resources:
+Markdown files in `content/` are the source of truth. A build script (`scripts/build-content.ts`) reads them and generates `src/data/posts.generated.ts`, which the site imports. This runs automatically before `dev` and `build`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router)
+- Tailwind CSS v4
+- Framer Motion
+- TypeScript
