@@ -6,14 +6,13 @@ import { useState, useEffect } from "react";
 import AnimatedSection from "@/components/AnimatedSection";
 
 const rotatingWords = [
-  "Avocado",
   "Sunsets",
-  "Open Roads",
+  "Narrow Roads",
   "Sunrises",
   "Good Coffee",
-  "New Places",
-  "Slow Mornings",
-  "Warm Bread",
+  "Itinerary",
+  "Lagree",
+  "Sourdough",
   "Ocean Breeze",
   "Starry Nights",
 ];
