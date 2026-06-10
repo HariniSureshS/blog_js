@@ -28,12 +28,30 @@ The filename becomes the URL. `bali-rice-terraces.md` → `yoursite.com/post/bal
 | `journal` | Reflections & thoughts | body, signOff |
 | `fitness` | Workouts & wellness | type, duration, difficulty, body, verdict |
 | `bookshelf` | Book reviews | author, rating, body, favoriteQuote, readThisIf |
+| `showcase` | Designs & collections | intro, items (name, images, description) |
 
 ### Adding Photos
 
-**Option A — External URLs** (current setup): Use Unsplash or any image URL directly in the markdown.
+**Option A — External URLs**: Use Unsplash or any image URL directly in the markdown.
 
-**Option B — Local photos**: Drop images in `public/images/your-post-slug/` and reference them as `/images/your-post-slug/photo.jpg`.
+**Option B — Your own photos** (recommended):
+1. Create a folder: `public/images/your-post-slug/`
+2. Drop your photos in there (e.g. `hero.jpg`, `gallery-1.jpg`, etc.)
+3. Reference them in your markdown as `/images/your-post-slug/hero.jpg`
+
+Example folder structure:
+```
+public/
+  images/
+    bali-trip/
+      hero.jpg
+      sunset.jpg
+      temple.jpg
+    my-tote-bag/
+      front.jpg
+      back.jpg
+      detail.jpg
+```
 
 ### Inline Photos
 
